@@ -1,12 +1,19 @@
 package champollion;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Un enseignant est caractérisé par les informations suivantes : son nom, son adresse email, et son service prévu,
  * et son emploi du temps.
  */
 public class Enseignant extends Personne {
 
-    // TODO : rajouter les autres méthodes présentes dans le diagramme UML
+    private final Map<UE, ServicePrevu> enseignements = new HashMap<>();
+
+    private final List<Intervention> interventionsPlanifiees = new ArrayList<>();
 
     public Enseignant(String nom, String email) {
         super(nom, email);
@@ -21,8 +28,11 @@ public class Enseignant extends Personne {
      *
      */
     public int heuresPrevues() {
-        // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        double total = 0;
+        for (ServicePrevu s : enseignements.values()) {
+            total += s.equivalentTD();
+        }
+        return (int) Math.round(total);
     }
 
     /**
@@ -35,8 +45,11 @@ public class Enseignant extends Personne {
      *
      */
     public int heuresPrevuesPourUE(UE ue) {
-        // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        ServicePrevu s = enseignements.get(ue);
+        if (s == null) {
+            return 0;
+        }
+        return (int) Math.round(s.equivalentTD());
     }
 
     /**
@@ -48,8 +61,41 @@ public class Enseignant extends Personne {
      * @param volumeTP le volume d'heures de TP
      */
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
-        // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        ServicePrevu s = enseignements.get(ue);
+        if (s == null) {
+            enseignements.put(ue, new ServicePrevu(ue, volumeCM, volumeTD, volumeTP));
+        } else {
+            s.ajoute(volumeCM, volumeTD, volumeTP);
+        }
+    }
+
+    public boolean enSousService() {
+        return heuresPrevues() < 192;
+    }
+
+    public void ajouteIntervention(Intervention inter) {
+        UE ue = inter.getMatiere();
+        if (!enseignements.containsKey(ue)) {
+            throw new IllegalArgumentException("L'enseignant n'enseigne pas dans cette UE");
+        }
+        if (inter.getDuree() > resteAPlanifier(ue, inter.getType())) {
+            throw new IllegalArgumentException("Cette intervention dépasse le service prévu");
+        }
+        interventionsPlanifiees.add(inter);
+    }
+
+    public int resteAPlanifier(UE ue, TypeIntervention type) {
+        ServicePrevu s = enseignements.get(ue);
+        if (s == null) {
+            return 0;
+        }
+        int planifie = 0;
+        for (Intervention i : interventionsPlanifiees) {
+            if (!i.isAnnulee() && i.getMatiere() == ue && i.getType() == type) {
+                planifie += i.getDuree();
+            }
+        }
+        return s.getVolume(type) - planifie;
     }
 
 }

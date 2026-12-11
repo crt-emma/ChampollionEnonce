@@ -1,4 +1,7 @@
 package champollion;
+
+
+import java.util.Date;
 public class Intervention {
     private final Date debut;
     private final int duree;
