@@ -1,0 +1,31 @@
+package champollion;
+public class Intervention {
+    private final Date debut;
+    private final int duree;
+    private boolean annulee = false;
+    private final int heureDebut;
+    private final Salle lieu;
+    private final UE matiere;
+    private final TypeIntervention type;
+
+    public Intervention(Date debut, int duree, int heureDebut,
+                        Salle lieu, UE matiere, TypeIntervention type) {
+        this.debut = debut;
+        this.duree = duree;
+        this.heureDebut = heureDebut;
+        this.lieu = lieu;
+        this.matiere = matiere;
+        this.type = type;
+    }
+
+    public Date getDebut() { return debut; }
+    public int getDuree() { return duree; }
+    public int getHeureDebut() { return heureDebut; }
+    public Salle getLieu() { return lieu; }
+    public UE getMatiere() { return matiere; }
+    public TypeIntervention getType() { return type; }
+
+    public boolean isAnnulee() { return annulee; }
+    public void annule() { annulee = true; }
+}
+

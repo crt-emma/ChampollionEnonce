@@ -13,7 +13,7 @@ public class ServicePrevu {
         ajoute(volumeCM, volumeTD, volumeTP);
     }
 
-    /** Ajoute des heures à ce service */
+    
     public void ajoute(int cm, int td, int tp) {
         if (cm < 0 || td < 0 || tp < 0) {
             throw new IllegalArgumentException("Les volumes doivent être positifs");
@@ -28,7 +28,7 @@ public class ServicePrevu {
     public int getVolumeTD() { return volumeTD; }
     public int getVolumeTP() { return volumeTP; }
 
-    /** Volume prévu pour un type d'intervention donné */
+    
     public int getVolume(TypeIntervention type) {
         return switch (type) {
             case CM -> volumeCM;
@@ -37,7 +37,7 @@ public class ServicePrevu {
         };
     }
 
-    /** Total en heures "équivalent TD" (pas encore arrondi) */
+   
     public double equivalentTD() {
         return 1.5 * volumeCM + volumeTD + 0.75 * volumeTP;
     }
